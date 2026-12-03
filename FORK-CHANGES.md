@@ -19,6 +19,24 @@ official upstream solution** that solves the same problem.
 
 > **Recent upstream merges:**
 >
+> - **2026-12-02 → upstream rc.52** (62 commits, merged tag by tag rc.51 →
+>   rc.52). Adoption check: **none of the active fork entries were adopted
+>   upstream — all retained** (each entry's probe output is identical at rc.50
+>   and rc.52). rc.51 merged clean. rc.52's only conflict was the tail of all
+>   seven `web/src/i18n/locales/*.json` files, where §9's five
+>   client-disconnect keys and upstream's new `Plugin routes` /
+>   `{{on}} of {{total}} on` were appended at the same spot. Both sets were
+>   kept; the two sign-in agreement keys on the fork side of the hunk were
+>   dropped there because rc.52 moved them elsewhere in the file (keeping them
+>   would duplicate the keys). Upstream also touched files the fork shares
+>   (`controller/misc.go`, `router/api-router.go`,
+>   `middleware/access_token_routes.go`, `router/access_token_scope_test.go`,
+>   the usage-log columns and details dialog); §1/§4/§9/§10/§11 code survived
+>   the auto-merge. rc.52 splits the plugin API into a third independent module,
+>   `pluginkit/`, which also has to build on its own with `GOWORK=off`.
+>   *Tooling note:* `bun run typecheck` is `bun check -b` and needs bun 1.4.4
+>   (`packageManager`); the `oven/bun:1` image (1.3.x) has no `check`
+>   subcommand, and `bunx tsc` there fetches an unrelated `tsc` package.
 > - **2026-11-13 → upstream rc.50** (150 commits, tag `v1.0.0-rc.50`, direct
 >   merge; rc.45–rc.50 skipped as tags). Adoption check: **none of the active
 >   fork entries were adopted upstream — all retained.** Only one textual

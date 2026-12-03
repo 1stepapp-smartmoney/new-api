@@ -6,12 +6,12 @@
 #   REDIS_CONN_STRING -> ElastiCache for Valkey (TLS, so rediss://)
 # Those and the other secrets live in `.env`, which is NOT checked in to git.
 #
-# This file matches the Tokyo site verbatim. The two us-west-2 sites run the
-# same image with three per-site deltas (container_name, published port,
-# mem_limit) — see deploy/README.md for the table and the drift-check command.
+# This file matches the Tokyo site verbatim (the only production site since the
+# two us-west-2 sites went offline in 2026-12) — see deploy/README.md for the
+# drift-check command.
 #
 # Deploys are driven from a workstation by `scripts/redeploy.sh`, which builds,
-# pushes, pulls and health-checks every site. Manual equivalent, per host:
+# pushes, pulls and health-checks the site. Manual equivalent:
 #
 #   cd ~/nexapi-docker && sudo docker compose pull && sudo docker compose up -d
 #
@@ -36,8 +36,7 @@ services:
     # brings it back) instead of driving the whole host into kernel OOM. Keep
     # GOMEMLIMIT in `.env` several GB BELOW this value, so Go's GC turns
     # aggressive and settles the heap before Docker ever has to intervene.
-    # Per-site value: Tokyo (124 GiB box, single site) uses 110g; each us-west-2
-    # site uses 24g because two sites share one 64 GiB box.
+    # Tokyo has a 124 GiB box to itself.
     mem_limit: 110g
     env_file:
       - .env

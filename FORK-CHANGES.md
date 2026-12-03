@@ -711,15 +711,15 @@ deployed**. They should remain even if upstream adds similar tooling.
   release tag on every upstream merge.
 - `scripts/redeploy.sh` — one-command release: pulls the latest code on the
   build host and runs `scripts/build.sh` there (build + push to Docker Hub),
-  then rolls the new image out to every production instance — Tokyo
-  (`~/nexapi-docker`, container `new-api`, :3000) and the two us-west-2 sites
-  (`~/nexapi-a` :3000, `~/nexapi-b` :3001). Per host it runs `docker compose
+  then rolls the new image out to Tokyo (`~/nexapi-docker`, container
+  `new-api`, :3000), the only production site since the two us-west-2 sites
+  went offline in 2026-12 (their targets were removed). It runs `docker compose
   pull` + `up -d`, waits up to 240 s for `healthy` (AutoMigrate can be slow on
   large tables), then probes `/api/status`; any failure exits non-zero, and a
   failed build aborts the rollout. Targets: `all` (default) / `build` / `deploy`
-  / `tokyo` / `usw2`. Host and build-dir addresses can be overridden with
-  `BUILD_HOST` / `BUILD_DIR` / `TOKYO_HOST` / `USW2_HOST`. See `deploy/README.md`
-  for the site table and the per-site compose deltas.
+  / `tokyo`. Host and build-dir addresses can be overridden with
+  `BUILD_HOST` / `BUILD_DIR` / `TOKYO_HOST`. See `deploy/README.md` for the
+  site table.
 - `scripts/disk-alert.sh` — disk-usage watchdog that pushes to a Telegram bot,
   the proactive half of fork §11. §11 only makes an *ongoing* log outage
   visible; this fires **before** the volume fills, which is the only point at
@@ -748,8 +748,7 @@ deployed**. They should remain even if upstream adds similar tooling.
   `OnUnitActiveSec=5min` timer. Deployed on the ClickHouse host
   (`/var/lib/clickhouse`, the volume that filled on 2026-09-18; reachable
   over ssh at its public address only) since 2026-09-20, and on the Tokyo app
-  host since 2026-11-13. The us-west-2 host has the script and units
-  installed but disabled. Both enabled hosts broadcast to every subscriber:
+  host since 2026-11-13. Both hosts broadcast to every subscriber:
   Tokyo reads the alert bot's list directly, and the ClickHouse host receives
   a copy through `alert-targets-sync.sh` below. The shared conf also carries
   `ADMIN_CHAT_ID` where the alert bot runs. Note this is
@@ -832,11 +831,9 @@ deployed**. They should remain even if upstream adds similar tooling.
 - `deploy/docker-compose.prod.yml` — tracked copy of the **production**
   compose file (nexapi.org, AWS RDS MySQL + ClickHouse logs + Valkey cache).
   The root `docker-compose.yml` is the upstream demo template with bundled
-  postgres + redis containers and is NOT what production uses. Each host keeps
-  its own copy (Tokyo `~/nexapi-docker`, us-west-2 `~/nexapi-a` / `~/nexapi-b`);
-  the tracked file matches Tokyo verbatim, and the us-west-2 sites differ only
-  in `container_name`, published port and `mem_limit`. Sync whenever either
-  side changes. See `deploy/README.md` for the site table, the drift-check
+  postgres + redis containers and is NOT what production uses. The tracked
+  file matches Tokyo's `~/nexapi-docker/docker-compose.yml` verbatim; sync
+  whenever either side changes. See `deploy/README.md` for the drift-check
   command and the `.env` key reference.
 
 ---

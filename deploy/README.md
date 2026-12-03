@@ -26,9 +26,12 @@ One application instance (the two us-west-2 sites were taken offline in
 
 | Site | Host | Directory | Container | Published port | `mem_limit` |
 |---|---|---|---|---|---|
-| Tokyo | `ubuntu@54.64.192.229` | `~/nexapi-docker` | `new-api` | `3000:3000` | 110g |
+| Tokyo | `ubuntu@54.64.192.229` | `~/nexapi-docker` | `new-api` | `3000:3000` | 50g |
 
-Tokyo has its 124 GiB box to itself (upsized 2026-11-13 after the big-body relay load OOM-cycled at 40g).
+Tokyo has the box to itself: a c5a.8xlarge (64 GiB) since 2026-11-19, with
+`mem_limit: 50g` and `GOMEMLIMIT=45GiB`. It was upsized to 124 GiB / 110g on
+2026-11-13 while the big-body relay load OOM-cycled at 40g, then downsized on
+2026-11-19.
 
 `deploy/docker-compose.prod.yml` is the **canonical copy and matches Tokyo
 verbatim**.

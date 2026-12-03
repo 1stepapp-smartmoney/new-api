@@ -36,8 +36,8 @@ services:
     # brings it back) instead of driving the whole host into kernel OOM. Keep
     # GOMEMLIMIT in `.env` several GB BELOW this value, so Go's GC turns
     # aggressive and settles the heap before Docker ever has to intervene.
-    # Tokyo has a 124 GiB box to itself.
-    mem_limit: 110g
+    # Tokyo's box is a c5a.8xlarge (64 GiB) since 2026-11-19; GOMEMLIMIT=45GiB.
+    mem_limit: 50g
     env_file:
       - .env
     ports:
